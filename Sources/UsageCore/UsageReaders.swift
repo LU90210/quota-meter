@@ -176,6 +176,13 @@ public final class UsageReader {
         guard let string else {
             return nil
         }
+
+        let fractionalFormatter = ISO8601DateFormatter()
+        fractionalFormatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+        if let date = fractionalFormatter.date(from: string) {
+            return date
+        }
+
         return ISO8601DateFormatter().date(from: string)
     }
 

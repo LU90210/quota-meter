@@ -15,6 +15,8 @@ struct UsageCoreTests {
         #expect(snapshot.source == "Codex")
         #expect(snapshot.fiveHour?.usedPercent == 16)
         #expect(snapshot.sevenDay?.usedPercent == 3)
+        let updatedAt = try #require(snapshot.updatedAt)
+        #expect(abs(updatedAt.timeIntervalSince1970 - 1779307965.239) < 0.001)
         #expect(snapshot.health == "OK (plus)")
     }
 
